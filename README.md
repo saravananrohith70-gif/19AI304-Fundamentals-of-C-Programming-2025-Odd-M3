@@ -11,6 +11,7 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 1:
   Start
 ### Step 2: 
+
   Include the standard input-output library: #include<stdio.h>.
 ### Step 3: 
   Declare variables: num (input number), rem (remainder), binary[] (array to store binary digits), and loop counters i and k.
