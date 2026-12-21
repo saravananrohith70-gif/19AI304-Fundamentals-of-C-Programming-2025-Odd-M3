@@ -28,7 +28,37 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int num, rem, binary[32], i = 0, k;
+
+    printf("Enter a decimal number: ");
+    scanf("%d", &num);
+
+    if (num == 0) {
+        printf("Binary equivalent: 0\n");
+        return 0;
+    }
+
+    while (num > 0) {
+        rem = num % 2;
+        binary[i] = rem;
+        i++;
+        num = num / 2;
+    }
+
+    printf("Binary equivalent: ");
+    for (k = i - 1; k >= 0; k--) {
+        printf("%d", binary[k]);
+    }
+    printf("\n");
+
+    return 0;
+}
 # Output:
+Enter a decimal number: 13
+Binary equivalent: 1101
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +97,83 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int i, j, k, m, min, max, pos[2][2], found = 0;
+
+    printf("Enter the order of the square matrix (m): ");
+    scanf("%d", &m);
+
+    int matrix[m][m];
+
+    printf("Enter the elements of the %dx%d matrix:\n", m, m);
+    for (i = 0; i < m; i++) {
+        for (j = 0; j < m; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    printf("\nThe entered matrix is:\n");
+    for (i = 0; i < m; i++) {
+        for (j = 0; j < m; j++) {
+            printf("%d\t", matrix[i][j]);
+        }
+        printf("\n");
+    }
+
+    for (i = 0; i < m; i++) {
+        min = matrix[i][0];
+        pos[0][0] = i;
+        pos[0][1] = 0;
+
+        for (j = 1; j < m; j++) {
+            if (matrix[i][j] < min) {
+                min = matrix[i][j];
+                pos[0][0] = i;
+                pos[0][1] = j;
+            }
+        }
+
+        j = pos[0][1];
+        max = matrix[0][j];
+        pos[1][0] = 0;
+        pos[1][1] = j;
+
+        for (k = 1; k < m; k++) {
+            if (matrix[k][j] > max) {
+                max = matrix[k][j];
+                pos[1][0] = k;
+                pos[1][1] = j;
+            }
+        }
+
+        if (min == max && pos[0][0] == pos[1][0] && pos[0][1] == pos[1][1]) {
+            printf("\nSaddle point found at position (%d, %d) with value: %d\n",
+                   pos[0][0], pos[0][1], min);
+            found = 1;
+        }
+    }
+
+    if (!found) {
+        printf("\nNo saddle point exists in the matrix.\n");
+    }
+
+    return 0;
+}
 # Output:
+Enter the order of the square matrix (m): 3
+Enter the elements of the 3x3 matrix:
+1 2 3
+4 5 6
+7 8 9
+
+The entered matrix is:
+1	2	3
+4	5	6
+7	8	9
+
+Saddle point found at position (2, 0) with value: 7
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +207,32 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    char s[100], d[100];
+    int i = 0, j = 0, len = 0;
+
+    printf("Enter a string: ");
+    scanf("%[^\n]s", s);
+
+    while (s[len] != '\0') {
+        len++;
+    }
+
+    for (i = len - 1; i >= 0; i--) {
+        d[j] = s[i];
+        j++;
+    }
+    d[j] = '\0';
+
+    printf("Reversed string: %s\n", d);
+
+    return 0;
+}
 # Output:
+Enter a string: Hello World
+Reversed string: dlroW olleH
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,7 +266,47 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char s[100];
+    int visited[256] = {0};
+    int i, j, n, count;
+
+    printf("Enter a string: ");
+    scanf("%[^\n]", s);
+
+    n = strlen(s);
+
+    printf("\nCharacter frequencies:\n");
+    for (i = 0; i < n; i++) {
+        if (visited[(unsigned char)s[i]] == 0) {
+            count = 0;
+            for (j = 0; j < n; j++) {
+                if (s[j] == s[i]) {
+                    count++;
+                }
+            }
+            printf("'%c' : %d\n", s[i], count);
+            visited[(unsigned char)s[i]] = 1;
+        }
+    }
+
+    return 0;
+}
 # Output:
+Enter a string: hello world
+
+Character frequencies:
+'h' : 1
+'e' : 1
+'l' : 3
+'o' : 2
+' ' : 1
+'w' : 1
+'r' : 1
+'d' : 1
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +340,63 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[200];
+    char words[50][50];
+    int i = 0, j = 0, k = 0, n;
+
+    printf("Enter a string: ");
+    scanf("%[^\n]s", str);
+
+    // Split the string into individual words
+    for (i = 0; str[i] != '\0'; i++) {
+        if (str[i] == ' ') {
+            if (k > 0) {
+                words[j][k] = '\0';
+                j++;
+                k = 0;
+            }
+        } else {
+            words[j][k] = str[i];
+            k++;
+        }
+    }
+    if (k > 0) {
+        words[j][k] = '\0';
+        j++;
+    }
+    n = j;
+
+    // Mark duplicate words by setting their first character to '\0'
+    for (i = 0; i < n; i++) {
+        if (words[i][0] == '\0') {
+            continue;
+        }
+        for (j = i + 1; j < n; j++) {
+            if (strcmp(words[i], words[j]) == 0) {
+                words[j][0] = '\0';
+            }
+        }
+    }
+
+    // Print only unique words
+    printf("String after removing duplicate words:\n");
+    for (i = 0; i < n; i++) {
+        if (words[i][0] != '\0') {
+            printf("%s ", words[i]);
+        }
+    }
+    printf("\n");
+
+    return 0;
+}
 # Output:
+Enter a string: c programming is fun and c is powerful
+String after removing duplicate words:
+c programming is fun and powerful
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
